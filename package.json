@@ -1,0 +1,76 @@
+{
+  "name": "nightstand",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "type": "module",
+  "description": "A local-first book tracker. Your shelf, on your machine.",
+  "scripts": {
+    "dev": "concurrently -k -n server,web -c yellow,green \"node --watch server/index.js\" \"vite\"",
+    "dev:server": "node --watch server/index.js",
+    "dev:web": "vite",
+    "build": "vite build",
+    "start": "node server/index.js",
+    "check": "tsc --noEmit",
+    "test": "node --test test/*.test.js",
+    "app": "electron .",
+    "app:build": "npm run build && electron-builder --mac dir"
+  },
+  "dependencies": {
+    "better-sqlite3": "^13.2.0",
+    "express": "^5.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "concurrently": "^10.1.0",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4"
+  },
+  "main": "electron/main.cjs",
+  "build": {
+    "appId": "com.jordanwhinnem.nightstand",
+    "productName": "The Nightstand",
+    "copyright": "Copyright \u00a9 2026 Jordan Whinnem",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "server/**/*",
+      "electron/**/*",
+      "public/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "asarUnpack": [
+      "node_modules/better-sqlite3/**/*"
+    ],
+    "mac": {
+      "category": "public.app-category.productivity",
+      "icon": "build/icon.icns",
+      "identity": null,
+      "target": [
+        {
+          "target": "dir",
+          "arch": [
+            "arm64"
+          ]
+        }
+      ],
+      "extendInfo": {
+        "NSHumanReadableCopyright": "Copyright \u00a9 2026 Jordan Whinnem"
+      }
+    }
+  },
+  "author": "Jordan Whinnem"
+}

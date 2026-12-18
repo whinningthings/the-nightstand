@@ -1,0 +1,11 @@
+node_modules/
+dist/
+data/
+*.db
+*.db-wal
+*.db-shm
+.DS_Store
+*.tmp.mjs
+release/
+build/icon.iconset/
+.env
