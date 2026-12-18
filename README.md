@@ -6,7 +6,7 @@ The Nightstand keeps the books you have read, are reading, keep meaning to read,
 have formally abandoned. It lives in a SQLite file on your disk, talks to nothing by
 default, and exports a plain JSON file for the website it feeds.
 
-**No accounts. No telemetry. No cloud. Just books.**
+**No accounts. No telemetry. No hosted service. Just books.**
 
 > This repository contains no reading data, no local database and no backup files. The
 > shelf lives on your machine; snapshots go to a folder you choose.
